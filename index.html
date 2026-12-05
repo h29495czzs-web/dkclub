@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DK Club — Collectible Photocard Editions & Mini Binders</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Playfair Display, Noto Sans Thai, and Silkscreen -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F4EF',
+            ink: '#141414',
+            skySoft: '#7BA7D7',
+            skyVibrant: '#5B95D6',
+            lasalleGreen: '#2D5A36'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            thai: ['Noto Sans Thai', 'sans-serif'],
+            pixel: ['Silkscreen', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* iOS-inspired Liquid Glass Storefront Design System */
+    body {
+      background-color: #F2EFE9;
+      color: #141414;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient Mesh Gradient Backdrop */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: linear-gradient(135deg, #F7F4EF 0%, #EBF2FA 52%, #F5EFE6 100%);
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.8;
+      animation: floatOrb 20s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(123, 167, 215, 0.6) 0%, rgba(123, 167, 215, 0) 70%);
+      top: -120px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(circle, rgba(247, 228, 198, 0.85) 0%, rgba(247, 228, 198, 0) 70%);
+      top: 18%;
+      right: -130px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(155, 197, 238, 0.55) 0%, rgba(155, 197, 238, 0) 70%);
+      bottom: -110px;
+      left: 22%;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(26px, -20px) scale(1.05); }
+      100% { transform: translate(-18px, 16px) scale(0.97); }
+    }
+
+    /* Core Liquid Glass Surface */
+    .liquid-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 100%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+        0 18px 40px -14px rgba(20, 20, 20, 0.10);
+    }
+
+    /* Interactive Edition Product Card */
+    .liquid-card {
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.46) 100%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(123, 167, 215, 0.16),
+        0 14px 32px -12px rgba(20, 20, 20, 0.09);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+
+    .liquid-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.98);
+      box-shadow:
+        inset 0 2px 1.5px rgba(255, 255, 255, 1),
+        inset 0 -1px 2px rgba(123, 167, 215, 0.25),
+        0 24px 44px -12px rgba(20, 20, 20, 0.15);
+    }
+
+    /* Translucent Liquid Glass Buttons */
+    .glass-btn {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        0 6px 18px -6px rgba(20, 20, 20, 0.11);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-btn:hover {
+      transform: translateY(-1.5px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.72) 100%);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        0 10px 24px -6px rgba(20, 20, 20, 0.15);
+    }
+
+    .glass-btn-dark {
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.58) 0%, rgba(20, 20, 20, 0.40) 100%);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+        0 10px 24px -6px rgba(20, 20, 20, 0.18);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-btn-dark:hover {
+      transform: translateY(-1.5px);
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.68) 0%, rgba(20, 20, 20, 0.48) 100%);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+        0 14px 28px -6px rgba(20, 20, 20, 0.24);
+    }
+
+    /* Translucent Active Category Filter Pill */
+    .filter-pill-active {
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.56) 0%, rgba(20, 20, 20, 0.38) 100%) !important;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.50) !important;
+      color: #FFFFFF !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+        0 8px 20px -6px rgba(20, 20, 20, 0.18);
+    }
+
+    /* 3D Specular Tilt Stage for Featured Box */
+    .tilt-stage {
+      perspective: 1100px;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .specular-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 30%), rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 65%);
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+
+    .pixel-art {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(20, 20, 20, 0.18);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-skySoft selection:text-white">
+
+  <!-- Ambient Liquid Mesh Gradient Canvas -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="glass-btn-dark text-white px-5 py-3 rounded-full flex items-center gap-2.5 text-xs sm:text-sm font-semibold shadow-xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-skySoft animate-ping"></span>
+      <span id="toast-message">Added to your bag!</span>
+    </div>
+  </div>
+
+  <!-- Floating Liquid Glass Pill Navigation Bar -->
+  <header class="sticky top-3 z-40 px-3 sm:px-6">
+    <div class="max-w-6xl mx-auto liquid-glass rounded-full px-3.5 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Square Monochrome DK Club Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-11 h-11 bg-ink text-white rounded-xl flex flex-col items-center justify-center leading-none shadow-md group-hover:scale-105 transition-transform border border-white/20 px-1">
+          <span class="text-[12px] font-normal tracking-tight">DK</span>
+          <span class="font-serif italic text-[12px] -mt-0.5">Club</span>
+          <span class="text-[5.5px] tracking-[0.14em] uppercase opacity-75 mt-0.5">SINCE 2025</span>
+        </div>
+        <div class="hidden sm:block">
+          <span class="font-extrabold text-sm tracking-tight block text-ink">DK CLUB</span>
+          <span class="text-[11px] text-ink/60 font-medium block -mt-0.5">Collectible Photocard Shop</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Anchor Links -->
+      <nav class="hidden md:flex items-center gap-1 bg-white/45 border border-white/70 rounded-full p-1">
+        <a href="#editions" onclick="selectCategoryFilter('all')" class="px-4 py-1.5 rounded-full text-xs font-bold text-ink/85 hover:text-ink hover:bg-white/75 transition-all">
+          Editions
+        </a>
+        <a href="#editions" onclick="selectCategoryFilter('binders')" class="px-4 py-1.5 rounded-full text-xs font-bold text-ink/85 hover:text-ink hover:bg-white/75 transition-all">
+          Mini Binders
+        </a>
+        <a href="#policies" class="px-4 py-1.5 rounded-full text-xs font-bold text-ink/85 hover:text-ink hover:bg-white/75 transition-all">
+          Shop Policies
+        </a>
+      </nav>
+
+      <!-- Right Controls: Quick Search Jump & Shopping Bag Button -->
+      <div class="flex items-center gap-2">
+        <a href="#editions" onclick="focusEditionSearch()" class="glass-btn text-ink/80 hover:text-ink p-2.5 sm:px-3.5 sm:py-2 rounded-full text-xs font-semibold flex items-center gap-1.5" title="Search Editions">
+          <svg class="w-4 h-4 text-ink/70" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <span class="hidden sm:inline">Search</span>
+        </a>
+
+        <button onclick="toggleCart(true)" class="glass-btn-dark text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full flex items-center gap-2 active:scale-95">
+          <svg class="w-4 h-4 text-skySoft" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Bag</span>
+          <span id="cart-badge" class="bg-skySoft text-ink text-[11px] font-extrabold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section: Featured Drop Showcase -->
+  <section class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+      <!-- Left Column: Drop Headline & Direct Shop CTAs -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-glass text-ink text-xs font-bold mb-5">
+          <span class="w-2 h-2 rounded-full bg-skyVibrant animate-pulse"></span>
+          <span>2027 Drop Preview • Pre-Orders Soon</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-ink leading-[1.08] mb-5">
+          Curated Chibi <span class="font-serif italic font-semibold text-skyVibrant">Photocard Editions</span> & Mini Binders.
+        </h1>
+
+        <p class="text-base sm:text-lg text-ink/75 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+          Browse limited chibi photocard packs, character duos, and pocket mini binders from <strong>DK Club</strong>. Every card is printed in glossy <strong>5.5 × 8.5 cm</strong> finish and sealed in a protective penny sleeve.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+          <a href="#editions" class="w-full sm:w-auto px-7 py-3.5 rounded-full glass-btn-dark text-white font-semibold text-sm text-center">
+            Browse All Editions
+          </a>
+          <button onclick="openEditionModal('heavenly-100')" class="w-full sm:w-auto px-6 py-3.5 rounded-full glass-btn text-ink font-semibold text-sm flex items-center justify-center gap-2">
+            <span>View Heavenly Details</span>
+            <span class="text-skyVibrant font-bold">→</span>
+          </button>
+        </div>
+
+        <!-- Shop Highlights Strip -->
+        <div class="mt-9 liquid-glass rounded-3xl p-4 sm:p-5 grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0 text-left">
+          <div class="px-2">
+            <p class="text-[11px] text-ink/55 uppercase tracking-wider font-bold">Card Format</p>
+            <p class="text-sm sm:text-base font-extrabold mt-0.5 text-ink">5.5 × 8.5 cm</p>
+          </div>
+          <div class="px-2 border-x border-ink/10">
+            <p class="text-[11px] text-ink/55 uppercase tracking-wider font-bold">Included</p>
+            <p class="text-sm sm:text-base font-extrabold mt-0.5 text-ink">Penny Sleeved</p>
+          </div>
+          <div class="px-2">
+            <p class="text-[11px] text-ink/55 uppercase tracking-wider font-bold">Singles From</p>
+            <p class="text-sm sm:text-base font-extrabold mt-0.5 text-skyVibrant">₱15 / card</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Flagship Heavenly Edition 3D Liquid Glass Box Showcase -->
+      <div class="lg:col-span-5 flex flex-col items-center tilt-stage">
+        <div id="hero-tilt-card" class="tilt-card w-full max-w-sm liquid-glass rounded-[2.25rem] p-6 sm:p-7 relative">
+          <div id="hero-glare" class="specular-glare"></div>
+
+          <!-- Top DK Club Square Stamp -->
+          <div class="flex flex-col items-center mb-4">
+            <span class="text-[10px] tracking-[0.22em] uppercase text-ink/55 font-semibold mb-2">"Your Bias, Your Home"</span>
+            <div class="w-20 h-20 bg-ink text-white flex flex-col items-center justify-center shadow-md rounded-xl border border-white/25">
+              <span class="text-xl font-light tracking-tight leading-none">DK</span>
+              <span class="font-serif italic text-xl leading-none -mt-0.5">Club</span>
+              <span class="text-[6.5px] tracking-[0.16em] uppercase opacity-75 mt-1">SINCE 2025</span>
+            </div>
+          </div>
+
+          <!-- Liquid Glass Box Cover Artwork Container -->
+          <div class="relative mx-auto w-64 sm:w-72 rounded-2xl p-2.5 bg-white/30 backdrop-blur-md border border-white/60 shadow-inner">
+            <div class="relative rounded-xl overflow-hidden bg-transparent aspect-square flex items-center justify-center">
+              <img
+                id="hero-heavenly-img"
+                data-heavenly-cover="true"
+                src="./black-and-white-elegant-woman-portrait-album-cover-rzp0lun2.png"
+                onerror="handleHeavenlyCoverFallback(this)"
+                alt="Heavenly Edition Box Cover by DK Club & Co."
+                class="w-full h-full object-cover bg-transparent rounded-lg shadow-sm"
+              />
+            </div>
+
+            <!-- Custom Box Art Upload Option -->
+            <div class="mt-2 flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-white/45 backdrop-blur-md border border-white/65">
+              <span class="font-pixel text-[10px] text-skyVibrant">FLAGSHIP EDITION</span>
+              <label for="cover-upload-input" class="cursor-pointer text-[10px] font-bold text-ink/80 hover:text-skyVibrant underline decoration-skySoft underline-offset-2 transition-colors">
+                Upload Custom Box Art
+              </label>
+              <input id="cover-upload-input" type="file" accept="image/*" class="hidden" onchange="handleCustomCoverUpload(event)" />
+            </div>
+          </div>
+
+          <div class="text-center mt-5">
+            <p class="font-pixel text-skyVibrant text-xl tracking-tight">Heavenly</p>
+            <p class="text-xs font-semibold text-ink/70 mt-0.5">100-Card Full Chibi Pack • Collector Box</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary Centerpiece: Photocard Editions Browser -->
+  <section id="editions" class="py-12 sm:py-16 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Section Header + Search Input -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full liquid-glass text-[11px] font-extrabold uppercase tracking-widest text-skyVibrant mb-2.5">
+            DK Club Catalog
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Browse Photocard Editions</h2>
+          <p class="text-sm text-ink/75 mt-2 max-w-xl">
+            Explore full collector packs, character duo pulls, and 10-page mini binders. Tap any edition to inspect box contents or add items to your bag.
+          </p>
+        </div>
+
+        <!-- Liquid Glass Search Bar -->
+        <div class="w-full lg:w-80 relative">
+          <svg class="w-4 h-4 text-ink/50 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="edition-search"
+            type="text"
+            oninput="handleSearchInput(this.value)"
+            placeholder="Search editions, singles, binders..."
+            class="w-full pl-11 pr-9 py-3 rounded-2xl liquid-glass text-sm font-medium text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-skySoft"
+          />
+          <button
+            id="clear-search-btn"
+            onclick="clearSearchInput()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-ink/10 hover:bg-ink/20 text-ink text-xs font-bold items-center justify-center"
+            title="Clear search"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-8">
+        <div class="inline-flex flex-wrap gap-1.5 liquid-glass p-1.5 rounded-2xl">
+          <button onclick="selectCategoryFilter('all')" data-filter="all" class="filter-btn filter-pill-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+            All Editions
+          </button>
+          <button onclick="selectCategoryFilter('full-packs')" data-filter="full-packs" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-ink/75 hover:text-ink hover:bg-white/50 border border-transparent transition-all">
+            100-Card Full Packs
+          </button>
+          <button onclick="selectCategoryFilter('singles')" data-filter="singles" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-ink/75 hover:text-ink hover:bg-white/50 border border-transparent transition-all">
+            Mini Sets & Singles
+          </button>
+          <button onclick="selectCategoryFilter('binders')" data-filter="binders" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-ink/75 hover:text-ink hover:bg-white/50 border border-transparent transition-all">
+            Mini Binders
+          </button>
+        </div>
+
+        <p id="results-count" class="text-xs font-bold text-ink/60">Showing 6 editions</p>
+      </div>
+
+      <!-- Photocard Editions Grid -->
+      <div id="edition-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Policies & Info Section -->
+  <section id="policies" class="py-14 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full liquid-glass text-[11px] font-extrabold uppercase tracking-widest text-skyVibrant mb-2">
+          Collector Guide
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Shop Policies & Info</h2>
+        <p class="text-sm text-ink/70 mt-1.5 max-w-lg mx-auto">
+          Everything you need to know about our photocard finish, sleeve protection, and how to place an order.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Card Specifications -->
+        <div class="liquid-card p-6 sm:p-7 rounded-3xl">
+          <div class="w-11 h-11 rounded-2xl bg-skySoft/20 border border-skySoft/35 text-skyVibrant font-extrabold flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-extrabold text-base mb-2 text-ink">Card Specifications</h3>
+          <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+            All DK Club photocards measure <strong>5.5 × 8.5 cm</strong>, printed on vibrant high-gloss photo stock and sealed inside a clear protective <strong>penny sleeve</strong> ready for your binder.
+          </p>
+        </div>
+
+        <!-- Payment & Reservation Rules -->
+        <div class="liquid-card p-6 sm:p-7 rounded-3xl">
+          <div class="w-11 h-11 rounded-2xl bg-skySoft/20 border border-skySoft/35 text-skyVibrant font-extrabold flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-extrabold text-base mb-2 text-ink">Payment & Reservations</h3>
+          <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+            Build your bag here and tap <strong>Copy Order Summary</strong> to send your list directly via DM. Confirmed pre-orders are locked in upon payment confirmation; no cancellations once packed.
+          </p>
+        </div>
+
+        <!-- Delivery & Meetup Info -->
+        <div class="liquid-card p-6 sm:p-7 rounded-3xl">
+          <div class="w-11 h-11 rounded-2xl bg-skySoft/20 border border-skySoft/35 text-skyVibrant font-extrabold flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <h3 class="font-extrabold text-base mb-2 text-ink">Pickup & Shipping</h3>
+          <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+            Scheduled batch handovers and local shipping are arranged after you send your order summary. Full packs include rigid collector box packaging for safe transit.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Shop Footer -->
+  <footer class="mt-6 pb-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto liquid-glass rounded-3xl p-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-ink text-white rounded-xl flex flex-col items-center justify-center leading-none border border-white/20">
+          <span class="text-[10px] font-normal">DK</span>
+          <span class="font-serif italic text-[10px] -mt-0.5">Club</span>
+          <span class="text-[5px] tracking-widest uppercase opacity-75 mt-0.5">SINCE 2025</span>
+        </div>
+        <div>
+          <p class="font-extrabold text-sm text-ink">DK Club & Co.</p>
+          <p class="text-xs text-ink/60">"Your Bias, Your Home" • Collectible Chibi Photocards</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-semibold text-ink/65">
+        <a href="#editions" class="hover:text-ink transition-colors">Editions</a>
+        <span>•</span>
+        <a href="#policies" class="hover:text-ink transition-colors">Policies</a>
+        <span>•</span>
+        <span>© DK Club</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Edition Quick View / Box Details Modal -->
+  <div id="edition-modal" onclick="handleModalBackdropClick(event)" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/40 backdrop-blur-md">
+    <div class="liquid-glass rounded-[2.25rem] max-w-2xl w-full p-6 sm:p-8 relative bg-white/88 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button onclick="closeEditionModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full glass-btn flex items-center justify-center text-ink font-bold z-10">
+        ✕
+      </button>
+
+      <div id="edition-modal-body">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Liquid Glass Shopping Bag Drawer -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-ink/35 backdrop-blur-sm hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-3 right-3 bottom-3 z-50 w-[calc(100%-1.5rem)] max-w-md liquid-glass bg-white/90 rounded-[2rem] shadow-2xl transform translate-x-[110%] transition-transform duration-300 flex flex-col overflow-hidden">
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-ink/10 flex items-center justify-between bg-white/55">
+      <div>
+        <h3 class="font-extrabold text-lg text-ink">Your Shopping Bag</h3>
+        <p class="text-xs text-ink/65">Review editions & copy your order for DM</p>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full glass-btn flex items-center justify-center text-ink font-bold">
+        ✕
+      </button>
+    </div>
+
+    <!-- Bag Items List -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Rendered via JS -->
+    </div>
+
+    <!-- Bag Footer & Copy Order Summary -->
+    <div class="p-5 bg-white/65 border-t border-ink/10 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-semibold text-ink/75">Subtotal (PHP)</span>
+        <span id="cart-total" class="text-2xl font-extrabold text-ink">₱0</span>
+      </div>
+
+      <div>
+        <label for="buyer-name" class="block text-xs font-bold text-ink/70 mb-1">Collector Name / Handle</label>
+        <input id="buyer-name" type="text" placeholder="Enter your name or @handle" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 border border-white text-sm shadow-inner focus:outline-none focus:ring-2 focus:ring-skySoft" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="clearCart()" class="px-4 py-3 rounded-2xl glass-btn text-xs font-bold text-ink/75">
+          Clear Bag
+        </button>
+        <button onclick="copyOrderSummary()" class="px-4 py-3 rounded-2xl glass-btn-dark text-white text-xs font-bold flex items-center justify-center gap-1.5">
+          <span>Copy Order Summary</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const DEFAULT_HEAVENLY_IMG = './black-and-white-elegant-woman-portrait-album-cover-rzp0lun2.png';
+    let currentHeavenlyCoverUrl = DEFAULT_HEAVENLY_IMG;
+    let isUsingFallbackCanvas = false;
+
+    // Fallback graphic if the remote URL does not resolve directly as an image
+    function buildHeavenlyCoverFallbackUrl() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 640;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, 640, 640);
+
+      // Soft glass frame backing inside fallback
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.fillRect(0, 0, 640, 640);
+
+      ctx.save();
+      ctx.font = '800 58px "Noto Sans Thai", "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#5F84C6';
+      ctx.fillText('รักเธอ', 321, 74);
+      ctx.fillStyle = '#89B2F5';
+      ctx.fillText('รักเธอ', 320, 72);
+      ctx.restore();
+
+      const P = 6;
+      const drawGrid = (ox, oy, rows, palette) => {
+        for (let r = 0; r < rows.length; r++) {
+          const line = rows[r];
+          for (let c = 0; c < line.length; c++) {
+            const ch = line[c];
+            if (ch !== '.' && palette[ch]) {
+              ctx.fillStyle = palette[ch];
+              ctx.fillRect(ox + c * P, oy + r * P, P, P);
+            }
+          }
+        }
+      };
+
+      const pal = {
+        K: '#121316',
+        H: '#1B1C20',
+        S: '#F4B68A',
+        D: '#DF9768',
+        W: '#FFFFFF',
+        L: '#E4E9F2',
+        N: '#1E2433',
+        B: '#9AA5B8',
+        G: '#2D5A36'
+      };
+
+      const leftChibi = [
+        '....KKKKKKKKKK....',
+        '..KKHHHHHHHHHHKK..',
+        '.KHHHHHHHHHHHHHHK.',
+        '.KHHHHHHHHHHHHHHK.',
+        'KHHHHHHHHHHHHHHHHK',
+        'KHHKSSHHHHHHSSKHHK',
+        'KHHSSSSSSSSSSSSHHK',
+        'KHKSSSSSSSSSSSSKHK',
+        '.KKSSKKSSSSKKSSKK.',
+        '.KSSSKKSSSSKKSSSK.',
+        '.KSSSSSSSSSSSSSSK.',
+        '.KSSSSSDDDDSSSK.K.',
+        '..KKSSSSSSSSSSKK..',
+        '....KKKKKKKKKK....',
+        '...KWWKSSSSKWWK...',
+        '..KWWWWKKKKWWWWK..',
+        '.KWWWWWWKKWWWWWWK.',
+        'KSSKWWWWKKWWWWKSSK',
+        'KSSKWWWWKKWWLWKSSK',
+        'KSSKWWWWKKWWWWKSSK',
+        'KSSKWWWWKKWWWWKSSK',
+        '.KK.KWWWWWWWWK.KK.',
+        '....KWWWWWWWWK....',
+        '....KKKKKKKKKK....',
+        '....KNNNNBBNNK....',
+        '....KNNNNNNNNK....',
+        '....KNNNNNNNNK....',
+        '....KNNNNNNNNK....',
+        '....KNNNK.KNNK....',
+        '....KNNNK.KNNK....',
+        '....KKKKK.KKKK....',
+        '.....KSSK.KSSK....',
+        '.....KSSK.KSSK....',
+        '.....KSSK.KSSK....',
+        '.....KSSK.KSSK....',
+        '.....KWWK.KWWK....',
+        '.....KWWK.KWWK....',
+        '....KNNNK.KNNNK...',
+        '...KNNNNK.KNNNNK..',
+        '...KKKKKK.KKKKKK..'
+      ];
+
+      const rightChibi = [
+        '....KKKKKKKKKK....',
+        '..KKHHHHHHHHHHKK..',
+        '.KHHHHHHHHHHHHHHK.',
+        '.KHHHHHHHHHHHHHHK.',
+        'KHHHHHHHHHHHHHHHHK',
+        'KHHKSSHHHHHHSSKHHK',
+        'KHHSSSSSSSSSSSSHHK',
+        'KHKSSSSSSSSSSSSKHK',
+        '.KKSSKKSSSSKKSSKK.',
+        '.KSSSKKSSSSKKSSSK.',
+        '.KSSSSSSSSSSSSSSK.',
+        '.KSSSSSDDDDSSSK.K.',
+        '..KKSSSSSSSSSSKK..',
+        '....KKKKKKKKKK....',
+        '...KGGKSSSSKGGK...',
+        '..KGGGGGGGGGGGGK..',
+        '.KWWKGGGGGGGGKWWK.',
+        'KWWWWKGGGGGGKWWWWK',
+        'KWWWWKWWWWWWKWWWWK',
+        'KWWWWKWWWWWWKWWWWK',
+        'KWWWWKWWWWWWKWWWWK',
+        'KWWWWKWWWWWWKWWWWK',
+        'KGGGGKWWWWWWKGGGGK',
+        'KSSSK.KWWWWK.KSSSK',
+        '.KKK..KWWWWK..KKK.',
+        '......KWWWWK......',
+        '......KWWWWK......',
+        '......KWWWWK......',
+        '......KWWWWK......',
+        '......KWWWWK......',
+        '......KWWWWK......',
+        '......KWWWWK......',
+        '......KWWWWK......',
+        '......KWWWWK......',
+        '......KWWWWK......',
+        '......KGGGGK......',
+        '......KKKKKK......',
+        '.....KNNK.KNNK....',
+        '....KNNNK.KNNNK...',
+        '....KKKKK.KKKKK...'
+      ];
+
+      drawGrid(182, 134, leftChibi, pal);
+      drawGrid(336, 134, rightChibi, pal);
+
+      const heavenlyTitle = [
+        'H...H.EEEE..AA..V...V.EEEE.N...N.L....Y...Y',
+        'H...H.E....A..A.V...V.E....NN..N.L.....Y.Y.',
+        'HHHHH.EEE..AAAA.V...V.EEE..N.N.N.L......Y..',
+        'H...H.E....A..A..V.V..E....N..NN.L......Y..',
+        'H...H.EEEE.A..A...V...EEEE.N...N.LLLL...Y..'
+      ];
+
+      const titleCols = heavenlyTitle[0].length;
+      const tScale = 7;
+      const tStartX = Math.floor((640 - titleCols * tScale) / 2);
+      const tStartY = 472;
+
+      for (let r = 0; r < heavenlyTitle.length; r++) {
+        for (let c = 0; c < titleCols; c++) {
+          if (heavenlyTitle[r][c] !== '.') {
+            ctx.fillStyle = '#5F84C6';
+            ctx.fillRect(tStartX + c * tScale + 2, tStartY + r * tScale + 2, tScale, tScale);
+            ctx.fillStyle = '#89B2F5';
+            ctx.fillRect(tStartX + c * tScale, tStartY + r * tScale, tScale, tScale);
+          }
+        }
+      }
+
+      ctx.fillStyle = '#141414';
+      ctx.font = '800 16px "Silkscreen", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('BY - DK CLUB & CO.', 320, 542);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function handleHeavenlyCoverFallback() {
+      if (isUsingFallbackCanvas) return;
+      isUsingFallbackCanvas = true;
+      const fallbackUrl = buildHeavenlyCoverFallbackUrl();
+      applyHeavenlyCoverToAllImages(fallbackUrl, true);
+    }
+
+    function applyHeavenlyCoverToAllImages(srcUrl, isFallback = false) {
+      currentHeavenlyCoverUrl = srcUrl;
+      document.querySelectorAll('img[data-heavenly-cover="true"]').forEach(img => {
+        img.src = srcUrl;
+        if (isFallback) {
+          img.classList.add('pixel-art');
+        } else {
+          img.classList.remove('pixel-art');
+        }
+      });
+    }
+
+    function handleCustomCoverUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        isUsingFallbackCanvas = false;
+        applyHeavenlyCoverToAllImages(e.target.result, false);
+        renderEditions();
+        showToast('Custom Heavenly box art updated!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Photocard Editions & Mini Binders Catalog
+    const editions = [
+      {
+        id: 'heavenly-100',
+        category: 'full-packs',
+        title: 'Heavenly Edition — 100-Card Full Chibi Pack',
+        subtitle: 'Flagship Collector Box • 100 Sleeved Cards',
+        price: 250,
+        priceLabel: '₱250',
+        badge: 'Flagship Edition',
+        useHeavenlyImg: true,
+        visualTheme: 'heavenly-box',
+        specs: '5.5 × 8.5 cm • High-Gloss Finish • 100 Protective Penny Sleeves',
+        description: 'Our signature 100-card collector box featuring the Heavenly chibi edition, packaged in a rigid collector box.',
+        whatsInside: [
+          '100 glossy 5.5 × 8.5 cm Heavenly Edition chibi photocards',
+          '100 individual clear penny sleeves pre-fitted for protection',
+          'Rigid Heavenly Edition collector box',
+          'Full set of character duos & solo poses'
+        ]
+      },
+      {
+        id: 'heavenly-duos-singles',
+        category: 'singles',
+        title: 'Heavenly Edition — Character Duos & Singles',
+        subtitle: 'Individual Chibi Pulls • ₱15–₱20 / card',
+        price: 18,
+        priceLabel: '₱15–₱20',
+        badge: 'Popular Pulls',
+        useHeavenlyImg: false,
+        visualTheme: 'heavenly-singles',
+        specs: '5.5 × 8.5 cm • High-Gloss Finish • Penny Sleeve Included',
+        description: 'Pick up individual chibi pulls from the Heavenly set—featuring both the Thai student uniform and lay server looks.',
+        whatsInside: [
+          '1 selected Heavenly Edition chibi photocard (5.5 × 8.5 cm)',
+          'Crystal-clear protective penny sleeve included',
+          'High-gloss photo finish with sharp chibi linework'
+        ]
+      },
+      {
+        id: 'campus-uniform-series',
+        category: 'singles',
+        title: 'Heavenly Uniform series — Mini Pack & Singles',
+        subtitle: 'Classic School Uniform Chibis • ₱15 / card',
+        price: 15,
+        priceLabel: '₱15',
+        badge: 'Campus Series',
+        useHeavenlyImg: false,
+        visualTheme: 'campus',
+        specs: '5.5 × 8.5 cm • Glossy Photo Stock • Penny Sleeve Included',
+        description: 'Crisp white uniform shirts, neat ties, and everyday classroom chibi expressions in a clean collectible set.',
+        whatsInside: [
+          '1 Campus Uniform Series chibi photocard (5.5 × 8.5 cm)',
+          'Protective clear penny sleeve',
+          'Available as individual pulls or mix-and-match mini sets'
+        ]
+      },
+      {
+        id: 'pastel-serenade',
+        category: 'full-packs',
+        title: 'Pastel Serenade Edition — Collector Pack',
+        subtitle: 'Soft Pastel Aesthetic Chibi Set • 12 Cards',
+        price: 150,
+        priceLabel: '₱150',
+        badge: 'Collector Pack',
+        useHeavenlyImg: false,
+        visualTheme: 'pastel',
+        specs: '5.5 × 8.5 cm • 12-Card Curated Pack • All Penny Sleeved',
+        description: 'Dreamy sky-blue, cream, and blush pastel tones paired with sweet acoustic & rooftop chibi illustrations.',
+        whatsInside: [
+          '12 curated Pastel Serenade chibi photocards (5.5 × 8.5 cm)',
+          '12 clear penny sleeves for instant binder storage',
+          'DK Club edition checklist card'
+        ]
+      },
+      {
+        id: 'golden-hour-retro',
+        category: 'singles',
+        title: 'Golden Hour Retro Edition — Singles & Trio Set',
+        subtitle: 'Y2K Digicam Warm Tone • ₱15–₱40',
+        price: 40,
+        priceLabel: '₱15–₱40',
+        badge: 'Y2K Digicam',
+        useHeavenlyImg: false,
+        visualTheme: 'retro',
+        specs: '5.5 × 8.5 cm • Warm Sunset Gloss • Penny Sleeved',
+        description: 'Nostalgic digicam date stamps, warm sunset lighting, and candid chibi snapshots sold as singles or a 3-card trio.',
+        whatsInside: [
+          '3-card Golden Hour Retro Trio Set (or ₱15 per single card)',
+          'Each 5.5 × 8.5 cm card sealed in a clear penny sleeve',
+          'Warm film-grain glossy finish'
+        ]
+      },
+      {
+        id: 'dk-mini-binder',
+        category: 'binders',
+        title: 'DK Club 10-Page Clear Mini Binder',
+        subtitle: 'Fits 5.5 × 8.5 cm Photocards • 20–40 Pockets',
+        price: 40,
+        priceLabel: '₱35–₱45',
+        badge: 'Binder Essential',
+        useHeavenlyImg: false,
+        visualTheme: 'binder',
+        specs: '10 Bound Clear Sleeves • Fits Sleeved 5.5 × 8.5 cm Cards',
+        description: 'Keep your Heavenly and DK Club pulls organized in a pocket-sized 10-page clear mini binder built for penny-sleeved cards.',
+        whatsInside: [
+          '1 compact 10-page clear pocket mini binder',
+          'Sized specifically to fit 5.5 × 8.5 cm cards even inside penny sleeves',
+          'Lightweight frosted cover for everyday bag carry'
+        ]
+      }
+    ];
+
+    let cart = [];
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyHeavenlyCoverToAllImages(DEFAULT_HEAVENLY_IMG, false);
+      renderEditions();
+      updateCartUI();
+      initHeroTiltEffect();
+    });
+
+    // Subtle 3D Tilt & Specular Glare on Featured Heavenly Box
+    function initHeroTiltEffect() {
+      const card = document.getElementById('hero-tilt-card');
+      const glare = document.getElementById('hero-glare');
+      if (!card || !glare) return;
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        glare.style.setProperty('--glare-x', `${(x / rect.width) * 100}%`);
+        glare.style.setProperty('--glare-y', `${(y / rect.height) * 100}%`);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    // Generate Visual Preview for Editions
+    function getEditionPreviewMarkup(edition) {
+      if (edition.useHeavenlyImg) {
+        const pixelClass = isUsingFallbackCanvas ? 'pixel-art' : '';
+        return `
+          <div class="w-full h-48 bg-white/35 rounded-2xl border border-white/60 p-2 mb-5 flex items-center justify-center overflow-hidden relative group-hover:scale-[1.01] transition-transform">
+            <img
+              data-heavenly-cover="true"
+              src="${currentHeavenlyCoverUrl}"
+              onerror="handleHeavenlyCoverFallback(this)"
+              alt="${edition.title}"
+              class="h-full w-full object-cover bg-transparent ${pixelClass} rounded-xl shadow-xs"
+            />
+          </div>
+        `;
+      }
+
+      const themes = {
+        'heavenly-singles': {
+          bg: 'from-sky-100/90 via-white/80 to-emerald-50/90',
+          tag: 'HEAVENLY SERIES',
+          cards: [
+            { label: 'Thai Uniform', bg: 'bg-sky-50 border-sky-200', icon: '🎒' },
+            { label: 'Lay Server', bg: 'bg-emerald-50 border-emerald-200', icon: '🌿' }
+          ]
+        },
+        'campus': {
+          bg: 'from-slate-100/90 via-white/85 to-sky-50/90',
+          tag: 'CAMPUS SERIES',
+          cards: [
+            { label: 'Class #01', bg: 'bg-white border-slate-200', icon: '🏫' },
+            { label: 'Class #02', bg: 'bg-sky-50 border-sky-200', icon: '👔' }
+          ]
+        },
+        'pastel': {
+          bg: 'from-rose-50/90 via-cream to-sky-100/80',
+          tag: '12-CARD SET',
+          cards: [
+            { label: 'Serenade A', bg: 'bg-rose-50 border-rose-200', icon: '☁️' },
+            { label: 'Serenade B', bg: 'bg-sky-50 border-sky-200', icon: '🩵' }
+          ]
+        },
+        'retro': {
+          bg: 'from-amber-100/85 via-orange-50/80 to-yellow-50/90',
+          tag: 'DIGICAM ’06',
+          cards: [
+            { label: 'Sunset 01', bg: 'bg-amber-50 border-amber-200', icon: '📷' },
+            { label: 'Sunset 02', bg: 'bg-orange-50 border-orange-200', icon: '🌅' }
+          ]
+        },
+        'binder': {
+          bg: 'from-slate-200/75 via-white/85 to-sky-100/75',
+          tag: '10 PAGES',
+          cards: [
+            { label: 'Pocket 01', bg: 'bg-white/90 border-slate-300', icon: '📒' },
+            { label: 'Pocket 02', bg: 'bg-white/90 border-slate-300', icon: '✨' }
+          ]
+        }
+      };
+
+      const t = themes[edition.visualTheme] || themes['campus'];
+
+      return `
+        <div class="w-full h-48 bg-gradient-to-br ${t.bg} rounded-2xl border border-white/90 mb-5 relative overflow-hidden flex items-center justify-center p-4">
+          <div class="flex items-center justify-center gap-3">
+            <div class="w-20 h-28 ${t.cards[0].bg} border rounded-xl shadow-md -rotate-6 flex flex-col items-center justify-center p-2 transition-transform group-hover:-rotate-8">
+              <span class="text-2xl mb-1">${t.cards[0].icon}</span>
+              <span class="text-[9px] font-extrabold text-ink/80 text-center leading-tight">${t.cards[0].label}</span>
+              <span class="text-[7px] font-mono text-ink/45 mt-1">5.5×8.5</span>
+            </div>
+            <div class="w-20 h-28 ${t.cards[1].bg} border rounded-xl shadow-md rotate-6 flex flex-col items-center justify-center p-2 transition-transform group-hover:rotate-8">
+              <span class="text-2xl mb-1">${t.cards[1].icon}</span>
+              <span class="text-[9px] font-extrabold text-ink/80 text-center leading-tight">${t.cards[1].label}</span>
+              <span class="text-[7px] font-mono text-ink/45 mt-1">SLEEVED</span>
+            </div>
+          </div>
+          <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/85 border border-white text-[9px] font-mono font-bold text-ink/70">
+            ${t.tag}
+          </span>
+        </div>
+      `;
+    }
+
+    // Render Photocard Editions Grid
+    function renderEditions() {
+      const grid = document.getElementById('edition-grid');
+      const countEl = document.getElementById('results-count');
+
+      const filtered = editions.filter(item => {
+        const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchesQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.subtitle.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.badge.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'edition' : 'editions'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full liquid-glass rounded-3xl p-12 text-center">
+            <p class="text-2xl mb-2">🔍</p>
+            <h3 class="font-extrabold text-lg text-ink">No matching editions found</h3>
+            <p class="text-xs sm:text-sm text-ink/65 mt-1 mb-5">Try clearing your search or switching back to All Editions.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full glass-btn-dark text-white text-xs font-bold">
+              Show All Editions
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(edition => `
+        <article class="liquid-card rounded-3xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-white/80 border border-white text-ink/80">
+                ${edition.badge}
+              </span>
+              <span class="font-extrabold text-lg text-ink">${edition.priceLabel}</span>
+            </div>
+
+            <div onclick="openEditionModal('${edition.id}')" class="cursor-pointer">
+              ${getEditionPreviewMarkup(edition)}
+            </div>
+
+            <h3 onclick="openEditionModal('${edition.id}')" class="font-extrabold text-lg text-ink leading-snug cursor-pointer hover:text-skyVibrant transition-colors">
+              ${edition.title}
+            </h3>
+            <p class="text-xs font-bold text-skyVibrant mt-1 mb-2.5">${edition.subtitle}</p>
+            <p class="text-xs sm:text-sm text-ink/75 leading-relaxed mb-6">${edition.description}</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-2">
+            <button onclick="openEditionModal('${edition.id}')" class="py-3 px-3 rounded-2xl glass-btn text-ink text-xs font-bold flex items-center justify-center">
+              Box Details
+            </button>
+            <button onclick="addToCart('${edition.id}')" class="py-3 px-3 rounded-2xl glass-btn-dark text-white text-xs font-bold active:scale-[0.98] flex items-center justify-center gap-1.5">
+              <span>+ Add to Bag</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter & Search Handlers
+    function selectCategoryFilter(category) {
+      activeCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.add('filter-pill-active', 'font-bold');
+          btn.classList.remove('font-semibold', 'text-ink/75', 'hover:text-ink', 'hover:bg-white/50', 'border-transparent');
+        } else {
+          btn.classList.remove('filter-pill-active', 'font-bold');
+          btn.classList.add('font-semibold', 'text-ink/75', 'hover:text-ink', 'hover:bg-white/50', 'border-transparent');
+        }
+      });
+      renderEditions();
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.classList.add('flex');
+      } else {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+      renderEditions();
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById('edition-search');
+      input.value = '';
+      handleSearchInput('');
+    }
+
+    function resetFilters() {
+      clearSearchInput();
+      selectCategoryFilter('all');
+    }
+
+    function focusEditionSearch() {
+      setTimeout(() => {
+        const input = document.getElementById('edition-search');
+        if (input) input.focus();
+      }, 250);
+    }
+
+    // Edition Quick View / Box Details Modal
+    function openEditionModal(editionId) {
+      const edition = editions.find(e => e.id === editionId);
+      if (!edition) return;
+
+      const modal = document.getElementById('edition-modal');
+      const body = document.getElementById('edition-modal-body');
+
+      const modalPixelClass = isUsingFallbackCanvas ? 'pixel-art' : '';
+      const previewHtml = edition.useHeavenlyImg
+        ? `
+          <div class="bg-white/35 backdrop-blur-md rounded-3xl p-3 border border-white/60 flex items-center justify-center aspect-square">
+            <img
+              data-heavenly-cover="true"
+              src="${currentHeavenlyCoverUrl}"
+              onerror="handleHeavenlyCoverFallback(this)"
+              alt="${edition.title}"
+              class="w-full h-full object-cover bg-transparent ${modalPixelClass} rounded-2xl shadow-sm"
+            />
+          </div>
+        `
+        : `
+          <div class="rounded-3xl overflow-hidden">
+            ${getEditionPreviewMarkup(edition)}
+          </div>
+        `;
+
+      body.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-5">
+            ${previewHtml}
+          </div>
+          <div class="md:col-span-7">
+            <span class="inline-block px-3 py-1 rounded-full bg-skySoft/20 border border-skySoft/35 text-skyVibrant text-xs font-extrabold mb-2.5">
+              ${edition.badge}
+            </span>
+            <h3 class="text-2xl font-extrabold text-ink leading-tight">${edition.title}</h3>
+            <p class="text-xl font-extrabold text-skyVibrant mt-1.5 mb-3">${edition.priceLabel}</p>
+
+            <div class="bg-white/70 border border-white rounded-2xl p-3.5 mb-4">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-ink/55">Card Specifications</p>
+              <p class="text-xs sm:text-sm font-bold text-ink mt-0.5">${edition.specs}</p>
+            </div>
+
+            <p class="text-xs sm:text-sm text-ink/80 leading-relaxed mb-4">${edition.description}</p>
+
+            <div class="mb-6">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-ink/60 mb-2">What's Included</p>
+              <ul class="space-y-1.5">
+                ${edition.whatsInside.map(point => `
+                  <li class="text-xs sm:text-sm text-ink/80 flex items-start gap-2">
+                    <span class="text-skyVibrant font-bold mt-0.5">✓</span>
+                    <span>${point}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <button onclick="addToCart('${edition.id}'); closeEditionModal();" class="w-full py-3.5 px-6 rounded-2xl glass-btn-dark text-white text-sm font-bold flex items-center justify-center gap-2">
+              <span>+ Add to Shopping Bag — ${edition.priceLabel}</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditionModal() {
+      const modal = document.getElementById('edition-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target.id === 'edition-modal') {
+        closeEditionModal();
+      }
+    }
+
+    // Shopping Bag State Handlers
+    function addToCart(editionId) {
+      const edition = editions.find(e => e.id === editionId);
+      if (!edition) return;
+
+      const existing = cart.find(item => item.id === editionId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...edition, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`Added "${edition.title}" to your bag`);
+    }
+
+    function updateQty(editionId, delta) {
+      const index = cart.findIndex(item => item.id === editionId);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+      showToast('Shopping bag cleared');
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = `₱${totalPrice.toLocaleString()}`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-14 h-14 rounded-2xl bg-white/85 border border-white flex items-center justify-center text-2xl mb-3 shadow-sm">🛍️</div>
+            <p class="font-extrabold text-sm text-ink">Your shopping bag is empty</p>
+            <p class="text-xs text-ink/65 mt-1 max-w-xs">Browse our photocard editions and mini binders to build your order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="bg-white/80 p-4 rounded-2xl border border-white flex items-center justify-between gap-3 shadow-xs">
+          <div class="min-w-0">
+            <p class="font-bold text-sm text-ink truncate">${item.title}</p>
+            <p class="text-xs text-ink/65">₱${item.price} each • Subtotal: <strong class="text-ink">₱${(item.price * item.qty).toLocaleString()}</strong></p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-white px-2 py-1 rounded-xl border border-ink/10 shrink-0">
+            <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded-lg hover:bg-ink/5 font-bold text-sm">−</button>
+            <span class="text-xs font-extrabold w-4 text-center">${item.qty}</span>
+            <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded-lg hover:bg-ink/5 font-bold text-sm">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Copy Order Summary for DM / Chat
+    function copyOrderSummary() {
+      if (cart.length === 0) {
+        showToast('Add at least one edition to your bag first!');
+        return;
+      }
+
+      const buyerName = document.getElementById('buyer-name').value.trim() || 'Collector';
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      const lines = [
+        `DK CLUB — PHOTOCARD ORDER SUMMARY`,
+        `Name / Handle: ${buyerName}`,
+        `----------------------------------------`,
+        ...cart.map(item => `• ${item.qty}x ${item.title} — ₱${(item.price * item.qty).toLocaleString()}`),
+        `----------------------------------------`,
+        `Estimated Total: ₱${totalPrice.toLocaleString()}`,
+        `DK Club • "Your Bias, Your Home"`
+      ];
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = lines.join('
+');
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Order summary copied! Paste it in DM.');
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+
+      if (open) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-[110%]');
+        });
+      } else {
+        drawer.classList.add('translate-x-[110%]');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+        }, 280);
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
